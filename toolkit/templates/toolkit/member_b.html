@@ -3,6 +3,36 @@
 {% block title %}單位換算器{% endblock %}
 
 {% block content %}
+  <style>
+    .member-b-form { display:flex; flex-wrap:wrap; gap:.75rem; align-items:end; }
+    .member-b-field { display:flex; flex-direction:column; gap:.25rem; }
+    .member-b-error { border:2px solid #c0392b; color:#c0392b; padding:.75rem 1rem; border-radius:4px; }
+    .member-b-result { border:2px solid var(--accent); padding:1rem; border-radius:4px; font-size:1.25rem; }
+  </style>
+
   <h1>單位換算器</h1>
-  <p class="todo">尚未實作（Member B）</p>
+
+  <form method="get" action="{% url 'member_b' %}" class="member-b-form">
+    <div class="member-b-field">
+      <label for="member-b-value">數值</label>
+      <input id="member-b-value" name="value" type="text" inputmode="decimal" value="{{ value }}" required>
+    </div>
+    <div class="member-b-field">
+      <label for="member-b-kind">換算類型</label>
+      <select id="member-b-kind" name="kind">
+        {% for key, label in options %}
+          <option value="{{ key }}" {% if key == kind %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <button type="submit">換算</button>
+  </form>
+
+  {% if error %}
+    <p class="member-b-error" role="alert">{{ error }}</p>
+  {% endif %}
+
+  {% if result %}
+    <p class="member-b-result">{{ value }} {{ unit_in }} = <strong>{{ result }}</strong> {{ unit_out }}</p>
+  {% endif %}
 {% endblock %}

@@ -3,6 +3,49 @@
 {% block title %}字數統計器{% endblock %}
 
 {% block content %}
+  <style>
+    .member-a-form { display:flex; flex-direction:column; gap:.75rem; align-items:flex-start; }
+    .member-a-form label { font-weight:700; }
+    .member-a-textarea { width:100%; min-height:10rem; resize:vertical; }
+    .member-a-notice { border:2px solid #b7791f; padding:.75rem 1rem; border-radius:4px; }
+    .member-a-stats { display:grid; grid-template-columns:repeat(auto-fit, minmax(11rem, 1fr)); gap:.75rem; margin:1.5rem 0 0; padding:0; list-style:none; }
+    .member-a-stats div { border:2px solid var(--accent); border-radius:4px; padding:.75rem 1rem; }
+    .member-a-stats dt { font-size:.9rem; opacity:.8; }
+    .member-a-stats dd { margin:.25rem 0 0; font-size:1.5rem; font-weight:700; }
+  </style>
+
   <h1>字數統計器</h1>
-  <p class="todo">尚未實作（Member A）</p>
+
+  <form method="post" action="{% url 'member_a' %}" class="member-a-form">
+    {% csrf_token %}
+    <label for="member-a-text">請輸入文字</label>
+    <textarea id="member-a-text" name="text" class="member-a-textarea" placeholder="在此輸入或貼上文字…">
+{{ text }}</textarea>
+    <button type="submit">統計</button>
+  </form>
+
+  {% if notice %}
+    <p class="member-a-notice" role="status">{{ notice }}</p>
+  {% endif %}
+
+  {% if stats %}
+    <dl class="member-a-stats">
+      <div>
+        <dt>字元數（含空白）</dt>
+        <dd>{{ stats.characters }}</dd>
+      </div>
+      <div>
+        <dt>字元數（不含空白）</dt>
+        <dd>{{ stats.characters_no_spaces }}</dd>
+      </div>
+      <div>
+        <dt>單字數</dt>
+        <dd>{{ stats.words }}</dd>
+      </div>
+      <div>
+        <dt>行數</dt>
+        <dd>{{ stats.lines }}</dd>
+      </div>
+    </dl>
+  {% endif %}
 {% endblock %}

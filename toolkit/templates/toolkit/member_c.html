@@ -3,6 +3,97 @@
 {% block title %}密碼產生器{% endblock %}
 
 {% block content %}
+  <style>
+    .member-c-form {
+      display: grid;
+      gap: 1rem;
+      max-width: 28rem;
+    }
+    .member-c-length {
+      display: grid;
+      gap: .35rem;
+    }
+    .member-c-options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .5rem;
+    }
+    .member-c-option {
+      display: flex;
+      align-items: center;
+      gap: .4rem;
+    }
+    .member-c-error {
+      color: #b42318;
+      font-weight: 700;
+    }
+    .member-c-result {
+      margin-top: 1.5rem;
+      overflow-wrap: anywhere;
+    }
+    .member-c-password {
+      display: block;
+      margin-top: .5rem;
+      padding: .75rem;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      font-family: ui-monospace, monospace;
+      font-size: 1.1rem;
+    }
+  </style>
+
   <h1>密碼產生器</h1>
-  <p class="todo">尚未實作（Member C）</p>
+
+  <form method="post" class="member-c-form">
+    {% csrf_token %}
+
+    <label class="member-c-length" for="length">
+      密碼長度（8–64）
+      <input
+        id="length"
+        name="length"
+        type="number"
+        min="8"
+        max="64"
+        value="{{ length }}"
+        required
+      >
+    </label>
+
+    <fieldset>
+      <legend>包含的字元類型</legend>
+      <div class="member-c-options">
+        <label class="member-c-option">
+          <input type="checkbox" name="include_lower" {% if include_lower %}checked{% endif %}>
+          小寫
+        </label>
+        <label class="member-c-option">
+          <input type="checkbox" name="include_upper" {% if include_upper %}checked{% endif %}>
+          大寫
+        </label>
+        <label class="member-c-option">
+          <input type="checkbox" name="include_number" {% if include_number %}checked{% endif %}>
+          數字
+        </label>
+        <label class="member-c-option">
+          <input type="checkbox" name="include_symbol" {% if include_symbol %}checked{% endif %}>
+          符號
+        </label>
+      </div>
+    </fieldset>
+
+    <button type="submit">產生密碼</button>
+  </form>
+
+  {% if error %}
+    <p class="member-c-error" role="alert">{{ error }}</p>
+  {% endif %}
+
+  {% if password %}
+    <div class="member-c-result">
+      <strong>產生的密碼</strong>
+      <output class="member-c-password">{{ password }}</output>
+    </div>
+  {% endif %}
 {% endblock %}

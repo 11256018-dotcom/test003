@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}首頁{% endblock %} | Dev Toolkit</title>
+  <style>
+    :root { --bg:#f3f6f8; --card:#fff; --ink:#17252f; --line:#c9d5dd; --accent:#0b6e69; }
+    @media (prefers-color-scheme: dark) {
+      :root { color-scheme:dark; --bg:#101b22; --card:#18272f; --ink:#e3edf2; --line:#334a57; --accent:#5ccac0; }
+    }
+    body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 system-ui, sans-serif; }
+    nav { display:flex; flex-wrap:wrap; gap:1.25rem; padding:1rem max(1rem, calc(50% - 22rem)); border-bottom:2px solid var(--line); }
+    nav a { color:var(--ink); text-decoration:none; }
+    nav a[aria-current] { color:var(--accent); font-weight:700; border-bottom:3px solid; }
+    main { max-width:44rem; margin:2rem auto; padding:0 1rem; }
+    a { color:var(--accent); }
+    input, select, textarea, button { font:inherit; color:inherit; background:var(--card); border:1px solid var(--line); border-radius:4px; padding:.5rem; }
+    textarea { width:100%; box-sizing:border-box; }
+    button { border-color:var(--accent); cursor:pointer; }
+    .todo { border:2px dashed var(--line); padding:2rem; text-align:center; }
+  </style>
+</head>
+<body>
+  {% with page=request.resolver_match.url_name %}
+  <nav>
+    <a href="{% url 'home' %}" {% if page == "home" %}aria-current="page"{% endif %}>Dev Toolkit</a>
+    <a href="{% url 'member_a' %}" {% if page == "member_a" %}aria-current="page"{% endif %}>字數統計器</a>
+    <a href="{% url 'member_b' %}" {% if page == "member_b" %}aria-current="page"{% endif %}>單位換算器</a>
+    <a href="{% url 'member_c' %}" {% if page == "member_c" %}aria-current="page"{% endif %}>密碼產生器</a>
+  </nav>
+  {% endwith %}
+  <main>{% block content %}{% endblock %}</main>
+</body>
+</html>

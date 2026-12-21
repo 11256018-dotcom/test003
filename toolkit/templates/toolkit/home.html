@@ -1,0 +1,10 @@
+{% extends "toolkit/base.html" %}
+
+{% block content %}
+  <h1>開發者小工具</h1>
+  <ul>
+    <li><a href="{% url 'member_a' %}">字數統計器</a>：統計字元、單字與行數</li>
+    <li><a href="{% url 'member_b' %}">單位換算器</a>：換算長度與溫度</li>
+    <li><a href="{% url 'member_c' %}">密碼產生器</a>：依條件產生隨機密碼</li>
+  </ul>
+{% endblock %}
